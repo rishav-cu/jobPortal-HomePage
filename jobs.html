@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -22,45 +23,74 @@
     </header>
 
     <div class="container">
-        
-        <div class="simple-search">
-            <input type="text" placeholder="Search for jobs...">
-            <button>Search</button>
+
+        <!-- User Status -->
+        <div id="auth-status" style="text-align: right; margin-bottom: 20px; font-size: 14px; color: #555;">
+            <!-- content injected via js -->
         </div>
 
-        <div class="job-list-minimal">
-            
+        <div class="simple-search">
+            <input type="text" id="search-input" placeholder="Search for jobs..." onkeyup="searchJobs()">
+            <button onclick="searchJobs()">Search</button>
+        </div>
+
+        <div class="add-job-form" id="employer-add-job" style="display: none;">
+            <h3>Post a New Job</h3>
+            <div class="form-group">
+                <input type="text" id="new-job-title" placeholder="Job Title (e.g. Software Developer)">
+                <input type="text" id="new-job-company" placeholder="Company Name">
+                <input type="text" id="new-job-location" placeholder="Location">
+                <button onclick="addJob()">Post Job</button>
+            </div>
+        </div>
+
+        <div class="job-list-minimal" id="job-list">
+
             <div class="job-item">
                 <div class="info">
                     <h3>Software Developer</h3>
-                    <p>Infosys • Bangalore</p>
+                    <p><span>Infosys</span> • <span>Bangalore</span></p>
                 </div>
-                <button class="apply-btn">Apply</button>
+                <div class="job-actions">
+                    <button class="apply-btn">Apply</button>
+                    <button class="update-btn employer-only" onclick="updateJob(this)">Update</button>
+                    <button class="delete-btn employer-only" onclick="deleteJob(this)">Delete</button>
+                </div>
             </div>
 
             <div class="job-item">
                 <div class="info">
                     <h3>Web Designer</h3>
-                    <p>Swiggy • Remote</p>
+                    <p><span>Swiggy</span> • <span>Remote</span></p>
                 </div>
-                <button class="apply-btn">Apply</button>
+                <div class="job-actions">
+                    <button class="apply-btn">Apply</button>
+                    <button class="update-btn employer-only" onclick="updateJob(this)">Update</button>
+                    <button class="delete-btn employer-only" onclick="deleteJob(this)">Delete</button>
+                </div>
             </div>
 
             <div class="job-item">
                 <div class="info">
                     <h3>Data Analyst</h3>
-                    <p>Amazon • Hyderabad</p>
+                    <p><span>Amazon</span> • <span>Hyderabad</span></p>
                 </div>
-                <button class="apply-btn">Apply</button>
+                <div class="job-actions">
+                    <button class="apply-btn">Apply</button>
+                    <button class="update-btn employer-only" onclick="updateJob(this)">Update</button>
+                    <button class="delete-btn employer-only" onclick="deleteJob(this)">Delete</button>
+                </div>
             </div>
 
         </div>
 
     </div>
- <br><br><br> 
+    <br><br><br>
     <footer>
         <p>&copy; 2026 Rv Hires</p>
     </footer>
 
+    <script src="jobs.js"></script>
 </body>
+
 </html>
